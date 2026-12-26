@@ -1,0 +1,167 @@
+:root {
+  --main: #00566a;
+  --ink: #14272c;
+  --muted: #55686d;
+  --line: #c3ced1;
+  --white: #fff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 1rem/1.5 Commissioner, "Segoe UI", sans-serif;
+}
+
+h1, h2, p, ul, fieldset { margin: 0; padding: 0; }
+h1, h2 { font-size: 1.625rem; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+fieldset { border: 0; min-width: 0; }
+
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+.band :focus-visible { outline-color: var(--white); }
+
+.wrap { width: min(100% - 2.5rem, 75rem); margin-inline: auto; }
+.stack { display: grid; gap: 1.25rem; align-content: start; }
+.brand { font-size: 1.25rem; font-weight: 700; }
+.hint { color: var(--muted); font-size: .875rem; }
+.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+
+/* Formalar */
+input, select, textarea, button { font: inherit; color: inherit; }
+
+.field { display: grid; gap: .375rem; min-width: 0; }
+.field > label, legend { padding: 0; font-size: .9375rem; font-weight: 500; }
+legend { margin-bottom: .375rem; }
+
+.field input, select, textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .5rem .75rem;
+  background: var(--white);
+  border: 1px solid #7d8f94;
+  border-radius: 4px;
+}
+textarea { display: block; resize: vertical; }
+
+.password { position: relative; }
+.password input { padding-right: 5rem; }
+.password .link { position: absolute; inset: 0 .75rem 0 auto; }
+
+.button {
+  min-height: 2.75rem;
+  padding: .5rem 1.25rem;
+  background: var(--main);
+  color: var(--white);
+  border: 0;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.button:hover { background: color-mix(in srgb, var(--main) 85%, black); }
+.button-light { background: var(--white); color: var(--main); }
+.button-light:hover { background: color-mix(in srgb, var(--main) 12%, white); }
+
+.link {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--main);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+
+.form-error { padding-left: .75rem; border-left: 4px solid var(--ink); font-weight: 600; }
+
+.choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.choices label { position: relative; cursor: pointer; }
+.choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choices span { display: block; padding: .5rem 1rem; border: 1px solid #7d8f94; border-radius: 4px; }
+.choices input:hover + span { border-color: var(--main); }
+.choices input:checked + span { background: var(--main); border-color: var(--main); color: var(--white); }
+.choices input:focus-visible + span { outline: 3px solid var(--main); outline-offset: 2px; }
+
+/* Giriş */
+.auth { display: grid; grid-template-columns: 5fr 7fr; min-height: 100dvh; }
+.auth-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: var(--main);
+  color: var(--white);
+}
+.auth-lead { max-width: 24ch; font-size: clamp(1.375rem, 2.4vw, 2rem); font-weight: 500; line-height: 1.3; }
+.auth-main { display: grid; align-items: center; padding: 2.5rem clamp(1.25rem, 8vw, 7rem); }
+.auth-main form { width: 100%; max-width: 25rem; }
+
+/* Pulqabılar */
+.band { background: var(--main); color: var(--white); }
+.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; padding-block: 1.25rem; }
+.account { display: flex; flex-wrap: wrap; gap: 0 1.25rem; min-width: 0; overflow-wrap: anywhere; }
+.account a { color: inherit; text-underline-offset: .2em; }
+
+.wallets { padding-block: 1.5rem 2.5rem; }
+.wallet-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1.75rem 2.5rem;
+  margin-top: 1.75rem;
+  list-style: none;
+}
+.wallet-list li { display: grid; min-width: 0; }
+.wallet-name { font-weight: 600; overflow-wrap: anywhere; }
+.wallet-balance { font-size: 1.75rem; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.wallet-empty { display: none; margin-top: 1rem; }
+.wallet-list:empty { display: none; }
+.wallet-list:empty + .wallet-empty { display: block; }
+
+/* Əməliyyat */
+main.wrap { display: grid; gap: 4rem; padding-block: 3rem 5rem; }
+main.wrap > section { min-width: 0; }
+.transaction { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 4rem; margin-top: 1.5rem; }
+.transaction .button { justify-self: start; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+
+.amount { display: flex; align-items: baseline; gap: .5rem; border-bottom: 2px solid var(--main); font-size: 2.5rem; font-weight: 500; line-height: 1.2; }
+.amount input { flex: 1; min-width: 0; padding: .25rem 0; border: 0; border-radius: 0; appearance: textfield; font-variant-numeric: tabular-nums; }
+.amount input::-webkit-inner-spin-button { appearance: none; }
+.amount input:focus { outline: 0; }
+.amount:focus-within { box-shadow: 0 2px 0 var(--main); }
+.amount-sign::before { content: "−"; }
+.transaction:has([data-type="Income"]:checked) .amount-sign::before { content: "+"; }
+
+/* Hesabat */
+.year { display: flex; align-items: center; gap: .75rem; }
+.year select { width: auto; }
+#report-hint { max-width: 70ch; margin-top: .5rem; }
+
+.report-scroll { margin-top: 1.25rem; overflow-x: auto; }
+#report { width: 100%; border-collapse: separate; border-spacing: 2px; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+#report th, #report td { height: 2.5rem; padding: .25rem .375rem; text-align: right; white-space: nowrap; }
+#report th:first-child { position: sticky; left: 0; padding-left: 0; background: var(--white); text-align: left; font-size: .875rem; }
+#report thead th { font-weight: 500; color: var(--muted); }
+#report tbody th { font-weight: 500; }
+#report td:last-child, #report tfoot { font-weight: 700; }
+#report tbody[data-type="Expense"] td:not(:last-child) { background: color-mix(in srgb, var(--main) calc(var(--share, 0) * 50%), white); }
+#report tfoot :is(th, td) { border-top: 2px solid var(--main); }
+
+/* Dialoq */
+dialog { width: min(100% - 2rem, 27rem); padding: 1.75rem; border: 0; border-radius: 6px; color: var(--ink); }
+dialog::backdrop { background: rgb(0 40 50 / .6); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+
+@media (max-width: 48rem) {
+  .auth { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .auth-main { align-items: start; }
+  .transaction { grid-template-columns: 1fr; }
+  main.wrap { gap: 3rem; padding-top: 2rem; }
+}
+@media (max-width: 26rem) {
+  .pair { grid-template-columns: 1fr; }
+}

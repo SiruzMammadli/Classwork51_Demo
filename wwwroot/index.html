@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulqabı – giriş</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400..700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="auth">
+  <header class="auth-intro">
+    <p class="brand">Pulqabı</p>
+    <p class="auth-lead">Kartdakı və nağd pulunuzu bir yerdə izləyin, ilin hansı ayında nəyə xərclədiyinizi görün.</p>
+  </header>
+
+  <main class="auth-main">
+    <!-- POST /api/auth/login -->
+    <form id="login-form" class="stack" method="post">
+      <h1>Daxil olun</h1>
+      <p class="form-error" id="login-error" role="alert" hidden>Email və ya şifrə yanlışdır.</p>
+
+      <div class="field">
+        <label for="login-email">Email</label>
+        <input id="login-email" name="email" type="email" autocomplete="email" >
+      </div>
+      <div class="field">
+        <label for="login-password">Şifrə</label>
+        <div class="password">
+          <input id="login-password" name="password" type="password" autocomplete="current-password" >
+          <button type="button" class="link" data-toggle-password="login-password" aria-label="Şifrəni göstər" aria-pressed="false">Göstər</button>
+        </div>
+      </div>
+
+      <button class="button">Daxil ol</button>
+      <p>Hesabınız yoxdur? <button type="button" class="link" data-show-form="register-form">Qeydiyyatdan keçin</button></p>
+    </form>
+
+    <!-- POST /api/auth/register -->
+    <form id="register-form" class="stack" method="post" hidden>
+      <h1>Hesab yaradın</h1>
+      <p class="form-error" id="register-error" role="alert" hidden>Bu email artıq qeydiyyatdadır.</p>
+
+      <div class="field">
+        <label for="register-name">Ad və soyad</label>
+        <input id="register-name" name="fullName" autocomplete="name" maxlength="100" required>
+      </div>
+      <div class="field">
+        <label for="register-email">Email</label>
+        <input id="register-email" name="email" type="email" autocomplete="email" maxlength="256" required>
+      </div>
+      <div class="field">
+        <label for="register-password">Şifrə</label>
+        <div class="password">
+          <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="100" aria-describedby="password-hint" required>
+          <button type="button" class="link" data-toggle-password="register-password" aria-label="Şifrəni göstər" aria-pressed="false">Göstər</button>
+        </div>
+        <p class="hint" id="password-hint">Ən azı 8 simvol</p>
+      </div>
+
+      <button class="button">Hesab yarat</button>
+      <p>Hesabınız var? <button type="button" class="link" data-show-form="login-form">Daxil olun</button></p>
+    </form>
+  </main>
+</body>
+</html>
